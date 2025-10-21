@@ -1,13 +1,16 @@
 const { somar, multiplicar, subtrair, dividir } = require('./operacoes_matematicas');
+const { SalvarLog } = require('./utils.js');
 const prompt = require('prompt-sync')({ sigint: true });
+//incluir SalvarLog
 
 let opcao = -1;
-let a, b = 0
+let a, b, x = 0
 
 while (opcao !== 0) {
     console.log(
         `
         1 - Somar
+
         2 - Subtrair
         3 - Multiplicar
         4 - Dividir
@@ -24,12 +27,14 @@ while (opcao !== 0) {
     b = parseInt(prompt('Escolha outro valor: '));
 
     if (opcao === 1) {
-        console.log(somar(a, b));
+        x= somar(a, b);
     } else if (opcao === 2) {
-        console.log(subtrair(a, b));
+        x= subtrair(a, b);
     } else if (opcao === 3) {
-        console.log(multiplicar(a, b));
+        x= multiplicar(a, b);
     } else if (opcao === 4) {
-        console.log(dividir(a, b));
+        x= dividir(a, b);
     }
+
+    SalvarLog(opcao, a, b, x);
 }
